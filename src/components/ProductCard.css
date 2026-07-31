@@ -1,0 +1,139 @@
+.producto {
+  position: relative;
+  background: var(--papel-claro);
+  border-radius: var(--radius);
+  padding: 22px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: var(--sombra);
+  border: 1px solid var(--linea);
+  transition: transform 0.15s ease;
+}
+
+.producto::before {
+  /* borde perforado, como el margen de un ticket */
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14px;
+  right: 14px;
+  height: 1px;
+  background-image: radial-gradient(circle, var(--linea) 1.4px, transparent 1.4px);
+  background-size: 8px 1px;
+  background-repeat: repeat-x;
+}
+
+.producto:hover {
+  transform: translateY(-3px);
+}
+
+.producto__sticker {
+  position: absolute;
+  top: -10px;
+  right: -8px;
+  background: var(--rojo-oferta);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.5px;
+  padding: 6px 10px;
+  border-radius: 50%;
+  transform: rotate(12deg);
+  box-shadow: var(--sombra);
+  border: 2px solid var(--papel-claro);
+}
+
+
+
+.image-card {
+  width: 100%;
+  height: 70%;
+  object-fit: cover;
+  padding: 20px 10px;
+}
+
+.producto__nombre {
+  font-size: 0.92rem;
+  font-weight: 600;
+  margin: 0 0 10px;
+  min-height: 2.4em;
+  line-height: 1.25;
+}
+
+.producto__precios {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.producto__precio-anterior {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--tinta-suave);
+  text-decoration: line-through;
+}
+
+.producto__precio {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--verde-toldo-oscuro);
+}
+
+.producto__unidad {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--tinta-suave);
+}
+
+.producto__agregar {
+  width: 100%;
+  background: var(--verde-toldo);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  transition: background 0.15s ease;
+}
+
+.producto__agregar:hover {
+  background: var(--verde-toldo-oscuro);
+}
+
+.producto__stepper {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--verde-toldo);
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+
+.producto__stepper button {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: none;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  display: grid;
+  place-items: center;
+}
+
+.producto__stepper button:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.producto__stepper-cant {
+  color: #fff;
+  font-family: var(--font-mono);
+  font-weight: 700;
+}

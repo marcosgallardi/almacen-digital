@@ -1,0 +1,75 @@
+.categorias {
+  background: var(--papel-claro);
+  border-bottom: 1px solid var(--linea);
+  position: sticky;
+  top: 68px;
+  z-index: 40;
+}
+
+.categorias__lista {
+  display: flex;
+  gap: 10px;
+  padding: 14px 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.categorias__lista::-webkit-scrollbar {
+  display: none;
+}
+
+.categorias__chip {
+  flex-shrink: 0;
+  border: 1.5px solid var(--linea);
+  background: #fff;
+  color: var(--tinta);
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.categorias__chip:hover {
+  border-color: var(--verde-toldo);
+}
+
+.categorias__chip.activo {
+  background: var(--verde-toldo);
+  border-color: var(--verde-toldo);
+  color: #fff;
+}
+
+
+.categorias__separador {
+  flex-shrink: 0;
+  width: 1px;
+  align-self: stretch;
+  background: var(--linea);
+  margin: 0 4px;
+}
+
+.categorias__chip--oferta {
+  border-color: var(--rojo-oferta);
+  color: var(--rojo-oferta);
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.categorias__chip--oferta:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.categorias__chip--oferta.activo {
+  background: var(--rojo-oferta);
+  border-color: var(--rojo-oferta);
+  color: #fff;
+}
+
+.text-ofertas {
+  font-family: var(--font-display);
+  color: var(--rojo-oferta);
+  font-size: 1.25rem;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}

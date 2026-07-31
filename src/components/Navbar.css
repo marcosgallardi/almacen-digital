@@ -1,0 +1,123 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--verde-toldo);
+  box-shadow: var(--sombra);
+}
+
+.navbar__franja {
+  height: 6px;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--amarillo-cartel),
+    var(--amarillo-cartel) 14px,
+    var(--verde-toldo-oscuro) 14px,
+    var(--verde-toldo-oscuro) 28px
+  );
+}
+
+.navbar__contenido {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 68px;
+}
+
+.navbar__marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.navbar__marca-icono {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  background: var(--amarillo-cartel);
+  color: var(--verde-toldo-oscuro);
+  border-radius: 8px;
+  transform: rotate(-4deg);
+}
+
+.navbar__marca-texto {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.navbar__buscador {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--papel-claro);
+  border-radius: 999px;
+  padding: 9px 16px;
+  color: var(--tinta-suave);
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.navbar__buscador input {
+  border: none;
+  background: transparent;
+  outline: none;
+  width: 100%;
+  font-size: 0.95rem;
+  color: var(--tinta);
+  font-family: var(--font-body);
+}
+
+.navbar__buscador input::placeholder {
+  color: var(--tinta-suave);
+}
+
+.navbar__carrito {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: none;
+  background: var(--verde-toldo-oscuro);
+  color: #fff;
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.navbar__carrito:hover {
+  transform: translateY(-1px);
+}
+
+.navbar__carrito-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: var(--rojo-oferta);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.7rem;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--verde-toldo);
+  padding: 0 4px;
+}
+
+@media (max-width: 640px) {
+  .navbar__marca-texto {
+    display: none;
+  }
+  .navbar__buscador {
+    max-width: none;
+  }
+}

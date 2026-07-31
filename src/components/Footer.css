@@ -1,0 +1,33 @@
+.footer {
+  background: var(--verde-toldo-oscuro);
+  color: #e9e4d6;
+  margin-top: auto;
+  padding: 28px 0;
+}
+
+.footer__contenido {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.footer__marca {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: #fff;
+}
+
+.footer__datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 0.85rem;
+}
+
+.footer__datos span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
