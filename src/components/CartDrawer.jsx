@@ -1,8 +1,11 @@
+import { useState } from "react";
 import { X, Plus, Minus, Trash2, ShoppingBag } from "lucide-react";
 import { storeConfig } from "../data/config";
 import "./CartDrawer.css";
 
-function buildWhatsappMessage(cartItems, total) {
+const DATOS_INICIALES = { nombre: "", direccion: "", horario: "", observaciones: "" };
+
+function buildWhatsappMessage(cartItems, total, datos) {
   const lineas = cartItems.map(
     (item) => `• ${item.qty}x ${item.name} — $${item.price * item.qty}`
   );
@@ -13,20 +16,57 @@ function buildWhatsappMessage(cartItems, total) {
     "",
     `*Total: $${total}*`,
     "",
+    `*Nombre:* ${datos.nombre}`,
+    `*Dirección:* ${datos.direccion}`,
+    datos.horario ? `*Horario preferido:* ${datos.horario}` : null,
+    datos.observaciones ? `*Observaciones:* ${datos.observaciones}` : null,
+    "",
     "Quedo atento/a, ¡gracias!",
-  ].join("\n");
+  ]
+    .filter((linea) => linea !== null)
+    .join("\n");
   return encodeURIComponent(mensaje);
 }
 
-export default function CartDrawer({ open, onClose, cart, onAdd, onRemove, onDelete }) {
+export default function CartDrawer({
+  open,
+  onClose,
+  cart,
+  onAdd,
+  onRemove,
+  onDelete,
+  onCheckout,
+  pedidoEnviado,
+}) {
+  const [datos, setDatos] = useState(DATOS_INICIALES);
+  const [faltaCompletar, setFaltaCompletar] = useState(false);
+
   const items = Object.values(cart);
   const total = items.reduce((acc, item) => acc + item.price * item.qty, 0);
   const cantidadTotal = items.reduce((acc, item) => acc + item.qty, 0);
 
+  const datosCompletos = datos.nombre.trim() !== "" && datos.direccion.trim() !== "";
+
   const linkWhatsapp = `https://wa.me/${storeConfig.whatsappNumber}?text=${buildWhatsappMessage(
     items,
-    total
+    total,
+    datos
   )}`;
+
+  function actualizarCampo(campo, valor) {
+    setDatos((prev) => ({ ...prev, [campo]: valor }));
+    if (faltaCompletar) setFaltaCompletar(false);
+  }
+
+  function manejarClickWhatsapp(e) {
+    if (!datosCompletos) {
+      e.preventDefault();
+      setFaltaCompletar(true);
+      return;
+    }
+    onCheckout();
+    setDatos(DATOS_INICIALES);
+  }
 
   return (
     <>
@@ -47,8 +87,17 @@ export default function CartDrawer({ open, onClose, cart, onAdd, onRemove, onDel
 
         {items.length === 0 ? (
           <div className="carrito__vacio">
-            <p>Todavía no agregaste productos.</p>
-            <span>Elegí algo de las ofertas del día para empezar.</span>
+            {pedidoEnviado ? (
+              <>
+                <p>¡Pedido enviado! 🎉</p>
+                <span>Revisá WhatsApp y confirmá el envío del mensaje.</span>
+              </>
+            ) : (
+              <>
+                <p>Todavía no agregaste productos.</p>
+                <span>Elegí algo de las ofertas del día para empezar.</span>
+              </>
+            )}
           </div>
         ) : (
           <>
@@ -79,6 +128,55 @@ export default function CartDrawer({ open, onClose, cart, onAdd, onRemove, onDel
               ))}
             </ul>
 
+            <div className="carrito__datos">
+              <h3>Datos para la entrega</h3>
+              <label className="carrito__campo">
+                <span>
+                  Nombre <em>*</em>
+                </span>
+                <input
+                  type="text"
+                  value={datos.nombre}
+                  onChange={(e) => actualizarCampo("nombre", e.target.value)}
+                  placeholder="Tu nombre"
+                />
+              </label>
+              <label className="carrito__campo">
+                <span>
+                  Dirección <em>*</em>
+                </span>
+                <input
+                  type="text"
+                  value={datos.direccion}
+                  onChange={(e) => actualizarCampo("direccion", e.target.value)}
+                  placeholder="Calle, número, piso/depto"
+                />
+              </label>
+              <label className="carrito__campo">
+                <span>Horario preferido</span>
+                <input
+                  type="text"
+                  value={datos.horario}
+                  onChange={(e) => actualizarCampo("horario", e.target.value)}
+                  placeholder="Ej: hoy de 18 a 20hs"
+                />
+              </label>
+              <label className="carrito__campo">
+                <span>Observaciones</span>
+                <textarea
+                  value={datos.observaciones}
+                  onChange={(e) => actualizarCampo("observaciones", e.target.value)}
+                  placeholder="Ej: timbre no funciona, dejar en portería"
+                  rows={2}
+                />
+              </label>
+              {faltaCompletar && (
+                <p className="carrito__campo-error">
+                  Completá nombre y dirección para poder enviar el pedido.
+                </p>
+              )}
+            </div>
+
             <div className="carrito__resumen">
               <div className="carrito__resumen-fila">
                 <span>{cantidadTotal} producto{cantidadTotal !== 1 ? "s" : ""}</span>
@@ -89,6 +187,7 @@ export default function CartDrawer({ open, onClose, cart, onAdd, onRemove, onDel
                 target="_blank"
                 rel="noopener noreferrer"
                 className="carrito__whatsapp"
+                onClick={manejarClickWhatsapp}
               >
                 Finalizar compra por WhatsApp
               </a>

@@ -205,3 +205,55 @@
   color: var(--tinta-suave);
   margin: 10px 0 0;
 }
+.carrito__datos {
+  padding: 4px 20px 18px;
+  border-top: 1px dashed var(--linea);
+}
+
+.carrito__datos h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 0.95rem;
+  letter-spacing: 0.3px;
+  color: var(--verde-toldo-oscuro);
+  margin: 16px 0 12px;
+}
+
+.carrito__campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+  font-size: 0.82rem;
+  color: var(--tinta-suave);
+}
+
+.carrito__campo span em {
+  color: var(--rojo-oferta);
+  font-style: normal;
+}
+
+.carrito__campo input,
+.carrito__campo textarea {
+  border: 1.5px solid var(--linea);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--tinta);
+  background: #fff;
+  resize: vertical;
+}
+
+.carrito__campo input:focus,
+.carrito__campo textarea:focus {
+  outline: none;
+  border-color: var(--verde-toldo);
+}
+
+.carrito__campo-error {
+  color: var(--rojo-oferta);
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin: 4px 0 0;
+}

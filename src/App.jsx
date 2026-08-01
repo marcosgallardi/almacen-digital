@@ -12,6 +12,7 @@ export default function App() {
   const [cartOpen, setCartOpen] = useState(false);
   const [categoria, setCategoria] = useState("todos");
   const [busqueda, setBusqueda] = useState("");
+  const [pedidoEnviado, setPedidoEnviado] = useState(false);
 
   const productosFiltrados = useMemo(() => {
     return products.filter((p) => {
@@ -29,6 +30,7 @@ export default function App() {
   const cantidadCarrito = Object.values(cart).reduce((acc, item) => acc + item.qty, 0);
 
   function agregarProducto(product) {
+    setPedidoEnviado(false);
     setCart((prev) => {
       const actual = prev[product.id];
       return {
@@ -65,6 +67,13 @@ export default function App() {
     });
   }
 
+  function finalizarPedido() {
+    setCart({});
+    setCartOpen(false);
+    setPedidoEnviado(true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   return (
     <>
       <Navbar
@@ -89,6 +98,8 @@ export default function App() {
         onAdd={agregarProducto}
         onRemove={quitarProducto}
         onDelete={eliminarProducto}
+        onCheckout={finalizarPedido}
+        pedidoEnviado={pedidoEnviado}
       />
     </>
   );
